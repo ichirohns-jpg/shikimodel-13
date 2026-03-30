@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>市民相談コンシェルジュ｜志木モデル</title>
+<style>
+:root{
+  --bg:#eef3ef;
+  --card:#ffffff;
+  --subcard:#f5f8f6;
+  --line:#c9d8ce;
+  --main:#2f6b56;
+  --main-dark:#214d3f;
+  --main-soft:#dceee4;
+  --text:#22302a;
+  --muted:#55635c;
+  --primary:#5b9fe0;
+  --send:#2f6b56;
+  --restart:#4e5752;
+  --tel-bg:#ffe8c9;
+  --tel-text:#b65b00;
+  --answer-bg:#e6f2ea;
+  --answer-border:#b9d8c3;
+  --warning-bg:#fff3dc;
+  --warning-border:#efce81;
+  --warning-text:#7b5600;
+  --danger-bg:#ffe4e4;
+  --danger-border:#efb2b2;
+  --danger-text:#9d2e2e;
+  --copy-bg:#eef7f2;
+  --copy-border:#c9ddd0;
+  --shadow:0 14px 32px rgba(29,52,42,.10);
+  --radius:24px;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  background:linear-gradient(180deg,#f6faf7 0%, #edf3ef 100%);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+  color:var(--text);
+}
+
+.wrap{
+  width:100%;
+  max-width:760px;
+  margin:0 auto;
+  padding:18px 14px 28px;
+}
+
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  border:1px solid #e5eee8;
+  padding:20px 16px 24px;
+}
+
+.hero{
+  background:linear-gradient(135deg,#eef8f1 0%, #e3f0e8 100%);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:18px 16px;
+  margin-bottom:18px;
+}
+
+.badge{
+  display:inline-block;
+  background:#d0e8d9;
+  color:var(--main-dark);
+  border-radius:999px;
+  padding:7px 12px;
+  font-size:14px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+
+h1{
+  font-size:30px;
+  line-height:1.45;
+  text-align:center;
+  color:var(--main-dark);
+  margin:0 0 14px;
+  letter-spacing:.02em;
+}
+
+h2{
+  font-size:24px;
+  line-height:1.5;
+  color:var(--main-dark);
+  margin:0 0 12px;
+}
+
+p{
+  font-size:20px;
+  line-height:1.85;
+  margin:10px 0;
+}
+
+.small{
+  font-size:15px;
+  color:var(--muted);
+  line-height:1.75;
+}
+
+.section{
+  margin-top:22px;
+  padding-top:20px;
+  border-top:2px solid var(--line);
+}
+
+button{
+  width:100%;
+  border:none;
+  border-radius:18px;
+  padding:22px 16px;
+  font-size:27px;
+  font-weight:800;
+  margin-top:14px;
+  cursor:pointer;
+  appearance:none;
+  -webkit-appearance:none;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  transition:none !important;
+  transform:none !important;
+  box-shadow:none;
+}
+
+button:active,
+button:focus,
+button:hover{
+  transform:none !important;
+  scale:1 !important;
+  outline:none;
+}
+
+.start{background:var(--primary);color:#fff}
+.sendBtn{background:var(--send);color:#fff}
+.resetBtn{background:var(--restart);color:#fff}
+.copyBtn{background:var(--main);color:#fff}
+
+.tel{
+  display:block;
+  text-decoration:none;
+  background:var(--tel-bg);
+  color:var(--tel-text);
+  border-radius:16px;
+  padding:18px 16px;
+  margin-top:10px;
+  font-size:22px;
+  font-weight:800;
+  border:1px solid #f3d3a2;
+}
+
+.subBox{
+  background:var(--subcard);
+  border:2px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+}
+
+.inputLabel{
+  display:inline-block;
+  background:var(--main-soft);
+  color:var(--main-dark);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:16px;
+  font-weight:800;
+  margin-bottom:12px;
+}
+
+textarea{
+  width:100%;
+  min-height:220px;
+  resize:vertical;
+  border:2px solid var(--line);
+  border-radius:18px;
+  padding:16px;
+  font-size:20px;
+  line-height:1.8;
+  color:var(--text);
+  background:#fff;
+  appearance:none;
+  -webkit-appearance:none;
+}
+
+textarea:focus{
+  outline:none;
+  border-color:#7bc28f;
+}
+
+.examples{
+  background:#f8fbf9;
+  border:2px dashed var(--line);
+  border-radius:18px;
+  padding:14px;
+  margin-top:14px;
+}
+
+.examplesTitle{
+  font-size:16px;
+  font-weight:800;
+  color:var(--main-dark);
+  margin-bottom:8px;
+}
+
+.exampleList{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:8px;
+}
+
+.exampleBtn{
+  width:100%;
+  text-align:left;
+  background:#fff;
+  color:var(--text);
+  border:2px solid var(--line);
+  border-radius:14px;
+  padding:14px 14px;
+  font-size:18px;
+  font-weight:700;
+  margin-top:0;
+}
+
+.answerWrap{
+  background:var(--answer-bg);
+  border:2px solid var(--answer-border);
+  border-radius:20px;
+  padding:16px 14px;
+}
+
+.answerTopTitle{
+  font-size:26px;
+  font-weight:800;
+  color:var(--main-dark);
+  margin:0 0 10px;
+}
+
+.answerCard{
+  background:#fff;
+  border:2px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+  margin-top:12px;
+}
+
+.answerCardTitle{
+  font-size:20px;
+  font-weight:800;
+  color:var(--main-dark);
+  margin:0 0 8px;
+}
+
+.statusBox{
+  border-radius:18px;
+  padding:14px;
+  font-size:18px;
+  line-height:1.8;
+  font-weight:700;
+}
+
+.status-normal{
+  background:#eef6f1;
+  border:2px solid #cde1d3;
+  color:#214d3f;
+}
+
+.status-warning{
+  background:var(--warning-bg);
+  border:2px solid var(--warning-border);
+  color:var(--warning-text);
+}
+
+.status-danger{
+  background:var(--danger-bg);
+  border:2px solid var(--danger-border);
+  color:var(--danger-text);
+}
+
+.copyBox{
+  background:var(--copy-bg);
+  border:2px solid var(--copy-border);
+  border-radius:20px;
+  padding:16px 14px;
+}
+
+.copyArea{
+  width:100%;
+  min-height:160px;
+  border:2px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+  font-size:18px;
+  line-height:1.8;
+  color:var(--text);
+  background:#fff;
+  resize:vertical;
+}
+
+.loading{
+  display:none;
+  margin-top:16px;
+  background:#f8fbf9;
+  border:2px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+  font-size:18px;
+  line-height:1.8;
+  color:var(--muted);
+  font-weight:700;
+}
+
+.footerNote{
+  font-size:15px;
+  color:var(--muted);
+  line-height:1.75;
+}
+
+.hidden{
+  display:none !important;
+}
+
+@media (max-width:560px){
+  .wrap{padding:14px 12px 24px}
+  .card{padding:18px 14px 22px}
+  h1{font-size:27px}
+  h2{font-size:23px}
+  p{font-size:19px}
+  button{font-size:25px;padding:21px 14px}
+  textarea{font-size:19px;min-height:200px}
+  .exampleBtn{font-size:17px}
+  .copyArea{font-size:17px}
+  .tel{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="app" class="card"></div>
+</div>
+
+<script>
+const STORAGE_KEY = "shiki_citizen_concierge_v2";
+const AI_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzy28uGC8LhandUT9lAoEqI7qwiCRcJqZqbWBNofQB9Cvy5KQ42cHkliK4JvUzBJ7hN/exec";
+const CITY_NAME = "志木市";
+const CITY_MAIN_PHONE = "048-473-1111";
+const CITY_MAIN_TEL = "tel:0484731111";
+const CITY_LINE_LABEL = "志木市公式LINE";
+const CITY_LINE_URL = "https://line.me/R/ti/p/%40qer3886u";
+
+const exampleQuestions = [
+  "犬の死骸があるんだけど、どこに相談したらいい？",
+  "空き家が崩れそうで心配です。",
+  "道路に穴があいていて危ないです。",
+  "親の様子が最近心配です。どこに相談したらいいですか？",
+  "ごみのことで近所が困っています。どこに相談したらいい？"
+];
+
+let lastShareText = "";
+
+const app = document.getElementById("app");
+
+function saveDraft(text){
+  localStorage.setItem(STORAGE_KEY, text || "");
+}
+
+function loadDraft(){
+  return localStorage.getItem(STORAGE_KEY) || "";
+}
+
+function escapeHtml(str){
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function startScreen(){
+  const draft = loadDraft();
+
+  app.innerHTML = `
+    <div class="hero">
+      <div class="badge">志木モデル AI案内</div>
+      <h1>市民相談コンシェルジュ</h1>
+      <p>困っていることを、そのまま書いてください。AIが内容を整理して、まずの相談先と伝え方を案内します。</p>
+      <a class="tel" href="${CITY_MAIN_TEL}">${CITY_NAME}役所 代表 ${CITY_MAIN_PHONE}</a>
+      <p class="small">迷った時は、まず代表番号に相談できます。</p>
+    </div>
+
+    <div class="section">
+      <h2>困っていることを入力</h2>
+      <div class="inputLabel">そのまま入力</div>
+      <textarea id="userInput" placeholder="例：犬の死骸があるんだけど、どこに相談したらいい？">${escapeHtml(draft)}</textarea>
+
+      <div class="examples">
+        <div class="examplesTitle">入力例</div>
+        <div class="exampleList">
+          ${exampleQuestions.map((q, i) => `<button type="button" class="exampleBtn" onclick="fillExample(${i})">${escapeHtml(q)}</button>`).join("")}
+        </div>
+      </div>
+
+      <button class="sendBtn" onclick="submitConsultation()">相談先を調べる</button>
+      <button class="resetBtn" onclick="clearInput()">入力を消す</button>
+
+      <div id="loadingBox" class="loading">確認しています… 少しお待ちください。</div>
+    </div>
+  `;
+}
+
+function fillExample(index){
+  const el = document.getElementById("userInput");
+  if(!el) return;
+  el.value = exampleQuestions[index] || "";
+  saveDraft(el.value);
+  el.focus();
+}
+
+function clearInput(){
+  const el = document.getElementById("userInput");
+  if(el){
+    el.value = "";
+    saveDraft("");
+    el.focus();
+  }
+}
+
+function classifyUrgencyLabel(level){
+  const normalized = String(level || "").toLowerCase();
+  if(normalized.includes("今すぐ") || normalized.includes("緊急") || normalized.includes("urgent") || normalized.includes("high")){
+    return { text:"今すぐ確認したい内容です", cls:"status-danger" };
+  }
+  if(normalized.includes("早め") || normalized.includes("注意") || normalized.includes("soon") || normalized.includes("medium")){
+    return { text:"早めの相談をおすすめします", cls:"status-warning" };
+  }
+  return { text:"まず相談して整理する内容です", cls:"status-normal" };
+}
+
+function normalizeAiResponse(raw, userText){
+  const fallback = buildLocalResponse(userText);
+
+  if(!raw || typeof raw !== "object") return fallback;
+
+  const summary = raw.summary || raw.category || raw.consultationType || fallback.summary;
+  const urgencyRaw = raw.urgency || raw.urgencyLevel || raw.priority || fallback.urgencyRaw;
+  const consult = raw.consultTo || raw.contact || raw.firstContact || fallback.consult;
+  const tell = raw.howToSay || raw.messageExample || raw.sample || fallback.tell;
+  const note = raw.note || raw.reference || raw.extra || fallback.note;
+
+  return { summary, urgencyRaw, consult, tell, note };
+}
+
+function buildLocalResponse(userText){
+  const text = String(userText || "").trim();
+
+  if(/犬|猫|動物|死骸|死体/.test(text)){
+    return {
+      summary:"動物の死骸や衛生に関する相談です。",
+      urgencyRaw:"早め",
+      consult:`まずは ${CITY_NAME}役所 代表 ${CITY_MAIN_PHONE} に連絡し、場所を伝えて担当につないでもらってください。`,
+      tell:"「動物の死骸があり困っています。場所は○○です。担当につないでください。」",
+      note:"場所が道路・公園・私有地などで対応が分かれることがあります。"
+    };
+  }
+
+  if(/空き家|家が崩れ|崩れそう|危険な家/.test(text)){
+    return {
+      summary:"空き家や住まいの安全に関する相談です。",
+      urgencyRaw:"早め",
+      consult:`まずは ${CITY_NAME}役所 代表 ${CITY_MAIN_PHONE} に連絡し、空き家や建物の危険について相談したいと伝えてください。`,
+      tell:"「空き家のことで困っています。場所は○○です。危険性が心配なので担当につないでください。」",
+      note:"場所と状態を整理して伝えると案内が早くなります。"
+    };
+  }
+
+  if(/道路|穴|街灯|公園|木が倒れ|危ない/.test(text)){
+    return {
+      summary:"道路・公園・設備の安全に関する相談です。",
+      urgencyRaw:"早め",
+      consult:`まずは ${CITY_NAME}役所 代表 ${CITY_MAIN_PHONE} に連絡し、場所と状況を伝えてください。`,
+      tell:"「道路（または公園）で危ない場所があります。場所は○○です。担当につないでください。」",
+      note:"事故のおそれが高い場合は、状況に応じて警察や消防への連絡も検討してください。"
+    };
+  }
+
+  if(/親|高齢|認知症|一人暮らし|介護|様子が心配/.test(text)){
+    return {
+      summary:"高齢者や暮らしの心配に関する相談です。",
+      urgencyRaw:"まず相談",
+      consult:`まずは ${CITY_NAME}役所 代表 ${CITY_MAIN_PHONE}、または地域包括支援センターにつながる窓口を確認してください。`,
+      tell:"「高齢の家族の様子が心配です。どこに相談すればよいか教えてください。」",
+      note:"最近の様子や困りごとを整理して伝えると相談しやすくなります。"
+    };
+  }
+
+  return {
+    summary:"市の相談窓口の案内が必要な内容です。",
+    urgencyRaw:"まず相談",
+    consult:`まずは ${CITY_NAME}役所 代表 ${CITY_MAIN_PHONE} に連絡し、困っている内容を伝えて担当につないでもらってください。`,
+    tell:`「${text || "困っていること"}で相談したいです。担当につないでください。」`,
+    note:"内容がはっきり整理できていなくても、分かる範囲で場所や状況を伝えてください。"
+  };
+}
+
+function buildShareText(summary, urgencyText, consult, tell, note){
+  return [
+    "【市民相談コンシェルジュの整理結果】",
+    "",
+    "相談内容",
+    summary,
+    "",
+    "緊急性",
+    urgencyText,
+    "",
+    "相談先",
+    consult,
+    "",
+    "伝え方の例",
+    tell,
+    "",
+    "補足",
+    note
+  ].join("\n");
+}
+
+function renderResult(result){
+  const urgency = classifyUrgencyLabel(result.urgencyRaw);
+  lastShareText = buildShareText(result.summary, urgency.text, result.consult, result.tell, result.note);
+
+  app.innerHTML = `
+    <div class="hero">
+      <div class="badge">志木モデル AI案内</div>
+      <h1>市民相談コンシェルジュ</h1>
+      <p>まず動くための案内です。</p>
+      <a class="tel" href="${CITY_MAIN_TEL}">${CITY_NAME}役所 代表 ${CITY_MAIN_PHONE}</a>
+    </div>
+
+    <div class="section">
+      <h2>AIの案内</h2>
+      <div class="answerWrap">
+        <div class="answerTopTitle">まず動くための案内</div>
+
+        <div class="answerCard">
+          <div class="answerCardTitle">1. 相談内容</div>
+          <p>${escapeHtml(result.summary)}</p>
+        </div>
+
+        <div class="answerCard">
+          <div class="answerCardTitle">2. 緊急性</div>
+          <div class="statusBox ${urgency.cls}">${escapeHtml(urgency.text)}</div>
+        </div>
+
+        <div class="answerCard">
+          <div class="answerCardTitle">3. まずの相談先</div>
+          <p>${escapeHtml(result.consult)}</p>
+          <a class="tel" href="${CITY_MAIN_TEL}">${CITY_NAME}役所 代表 ${CITY_MAIN_PHONE}</a>
+        </div>
+
+        <div class="answerCard">
+          <div class="answerCardTitle">4. 伝え方の例</div>
+          <p>${escapeHtml(result.tell)}</p>
+        </div>
+
+        <div class="answerCard">
+          <div class="answerCardTitle">補足</div>
+          <p>${escapeHtml(result.note)}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>コピー用文章</h2>
+      <div class="copyBox">
+        <textarea id="copyArea" class="copyArea" readonly>${escapeHtml(lastShareText)}</textarea>
+        <p class="footerNote">この文章をコピーして、そのまま家族や相談先に共有できます。</p>
+      </div>
+      <button class="copyBtn" onclick="copyResult()">結果をコピーする</button>
+    </div>
+
+    <div class="section">
+      <h2>市公式LINE</h2>
+      <div class="subBox">
+        <p>今後また困った時のために、${CITY_LINE_LABEL}の登録もおすすめです。</p>
+        <a class="tel" href="${CITY_LINE_URL}" target="_blank" rel="noopener noreferrer">${CITY_LINE_LABEL}を開く</a>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>もう一度相談する</h2>
+      <button class="start" onclick="backToInput()">入力画面に戻る</button>
+    </div>
+  `;
+}
+
+async function submitConsultation(){
+  const el = document.getElementById("userInput");
+  const loadingBox = document.getElementById("loadingBox");
+  if(!el) return;
+
+  const userText = el.value.trim();
+  saveDraft(userText);
+
+  if(!userText){
+    alert("困っていることを入力してください。");
+    el.focus();
+    return;
+  }
+
+  if(loadingBox) loadingBox.style.display = "block";
+
+  let normalized;
+  try{
+    const res = await fetch(AI_WEBAPP_URL, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({
+        mode:"citizen_concierge",
+        cityName:CITY_NAME,
+        cityMainPhone:CITY_MAIN_PHONE,
+        userMessage:userText,
+        responseFormat:{
+          summary:"これは何の相談か",
+          urgency:"今すぐ対応 / 早めに相談 / まず相談",
+          consultTo:"まずの相談先",
+          howToSay:"伝え方の例",
+          note:"補足"
+        },
+        instruction:"市民からの自由入力を整理し、短く分かりやすく返す。専門用語を減らす。ホームページURLだけで終わらせず、まずの相談先と伝え方を必ず返す。"
+      })
+    });
+
+    const text = await res.text();
+    let data = null;
+
+    try{
+      data = JSON.parse(text);
+    }catch(e){
+      data = null;
+    }
+
+    if(data && data.ok && (data.result || data.answer || data.aiComment)){
+      normalized = normalizeAiResponse(data.result || data.answer || data.aiComment, userText);
+    }else if(data && (data.summary || data.consultTo || data.contact)){
+      normalized = normalizeAiResponse(data, userText);
+    }else{
+      normalized = buildLocalResponse(userText);
+    }
+  }catch(e){
+    normalized = buildLocalResponse(userText);
+  }
+
+  if(loadingBox) loadingBox.style.display = "none";
+  renderResult(normalized);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+async function copyResult(){
+  const area = document.getElementById("copyArea");
+  const text = area ? area.value : lastShareText;
+  if(!text) return;
+
+  try{
+    await navigator.clipboard.writeText(text);
+    alert("結果をコピーしました。");
+  }catch(e){
+    if(area){
+      area.select();
+      area.setSelectionRange(0, area.value.length);
+      document.execCommand("copy");
+      alert("結果をコピーしました。");
+    }
+  }
+}
+
+function backToInput(){
+  startScreen();
+  const el = document.getElementById("userInput");
+  const draft = loadDraft();
+  if(el && draft){
+    el.value = draft;
+  }
+}
+
+window.fillExample = fillExample;
+window.clearInput = clearInput;
+window.submitConsultation = submitConsultation;
+window.copyResult = copyResult;
+window.backToInput = backToInput;
+
+startScreen();
+</script>
+</body>
+</html>
